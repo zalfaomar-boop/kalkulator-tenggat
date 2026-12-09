@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Tenggat Perkara</title>
+<meta name="description" content="Hitung batas akhir upaya hukum: banding, kasasi, dan peninjauan kembali.">
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1d232b; --muted: #5d6673; --line: #dedad2;
+    --accent: #1f4e79; --accent-soft: #e7eef6;
+    --red: #b3261e; --red-soft: #fbeceb; --amber: #8a5a00; --amber-soft: #fdf3dc;
+    --green: #1e6b3a; --green-soft: #e8f4ec;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0 0 24px; color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+  .langkah { margin-bottom: 20px; }
+  .langkah:last-child { margin-bottom: 0; }
+  .langkah > .judul { display: block; font-weight: 600; margin-bottom: 8px; }
+  .langkah .nomor { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: .8rem; text-align: center; line-height: 22px; margin-right: 8px; }
+  .pilihan { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pilihan.kolom { flex-direction: column; }
+  .pilihan button { font: inherit; text-align: left; cursor: pointer; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  .pilihan button:hover { border-color: var(--accent); }
+  .pilihan button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pilihan button:focus-visible, input:focus-visible, .tombol:focus-visible, summary:focus-visible { outline: 3px solid #8fb3d9; outline-offset: 2px; }
+  label.kecil { display: block; font-size: .9rem; color: var(--muted); margin: 12px 0 4px; }
+  input[type=date], input[type=text] { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; width: 100%; max-width: 320px; background: #fff; color: var(--ink); }
+  .tombol { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 10px 18px; border: 1px solid var(--accent); }
+  .tombol.utama { background: var(--accent); color: #fff; }
+  .tombol.kedua { background: #fff; color: var(--accent); }
+  .aksi { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pesan { border-radius: 8px; padding: 12px 14px; margin-top: 14px; }
+  .pesan.galat { background: var(--red-soft); color: var(--red); border: 1px solid #efc4c1; }
+  .pesan.waspada { background: var(--amber-soft); color: var(--amber); border: 1px solid #f0d9a5; }
+  .pesan.info { background: var(--accent-soft); color: var(--accent); border: 1px solid #c9d9ea; }
+  .hasil-utama { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .hasil-utama .label { color: var(--muted); font-size: .9rem; }
+  .hasil-utama .tanggal { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+  .lencana { border-radius: 999px; padding: 6px 14px; font-weight: 700; white-space: nowrap; }
+  .lencana.aman { background: var(--green-soft); color: var(--green); }
+  .lencana.mendesak, .lencana.hariini, .lencana.lewat { background: var(--red); color: #fff; }
+  .panel.mendesak, .panel.hariini, .panel.lewat { border-color: var(--red); box-shadow: inset 4px 0 0 var(--red); }
+  dl.rincian { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: .95rem; }
+  dl.rincian dt { color: var(--muted); }
+  dl.rincian dd { margin: 0; }
+  details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  details p { margin: 8px 0 0; color: var(--ink); font-size: .95rem; }
+  footer { color: var(--muted); font-size: .85rem; }
+  footer p { margin: 0 0 8px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    dl.rincian { grid-template-columns: 1fr; gap: 2px; }
+    dl.rincian dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Kalkulator Tenggat Perkara</h1>
+    <p>Hitung batas akhir pengajuan banding, kasasi, dan peninjauan kembali, lalu simpan pengingatnya ke kalender.</p>
+  </header>
+
+  <section class="panel" aria-label="Data perkara">
+    <div class="langkah">
+      <span class="judul"><span class="nomor">1</span>Jenis perkara</span>
+      <div class="pilihan" id="pilihRezim" role="group" aria-label="Jenis perkara"></div>
+    </div>
+
+    <div class="langkah" id="langkahUpaya" hidden>
+      <span class="judul"><span class="nomor">2</span>Upaya hukum</span>
+      <div class="pilihan" id="pilihUpaya" role="group" aria-label="Upaya hukum"></div>
+    </div>
+
+    <div class="langkah" id="langkahOpsi" hidden>
+      <span class="judul" id="judulOpsi"></span>
+      <div class="pilihan kolom" id="pilihOpsi" role="group"></div>
+    </div>
+
+    <div class="langkah" id="langkahSub" hidden>
+      <span class="judul" id="judulSub"></span>
+      <div class="pilihan" id="pilihSub" role="group"></div>
+    </div>
+
+    <div class="langkah" id="langkahTanggal" hidden>
+      <label class="judul" for="tanggal"><span class="nomor" id="nomorTanggal">3</span><span id="labelTanggal">Tanggal</span></label>
+      <input type="date" id="tanggal">
+      <label class="kecil" for="nomorPerkara">Nomor/nama perkara untuk judul pengingat (opsional, tidak disimpan)</label>
+      <input type="text" id="nomorPerkara" placeholder="mis. 123/Pdt.G/2026/PN Jkt.Sel" autocomplete="off">
+      <div class="aksi">
+        <button class="tombol utama" id="tombolHitung" type="button">Hitung tenggat</button>
+      </div>
+    </div>
+
+    <div id="pesanForm" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="panelHasil" hidden aria-live="polite"></section>
+
+  <footer>
+    <p><strong>Alat bantu hitung, bukan nasihat hukum.</strong> Aturan tenggat bersumber dari Tabel Upaya Hukum internal. Verifikasi terhadap peraturan dan praktik pengadilan sebelum mengajukan upaya hukum.</p>
+    <p>Cara hitung: tanggal awal tidak dihitung (hari ke-1 = keesokan harinya). Untuk hari kalender, bila hari terakhir jatuh pada Sabtu, Minggu, libur nasional, atau cuti bersama, batas bergeser ke hari kerja berikutnya (pola SEMA Nomor 3 Tahun 1994). Hari kerja = Senin–Jumat di luar libur nasional dan cuti bersama (Perma Nomor 7 Tahun 2016 Pasal 4).</p>
+    <p id="catatanLibur"></p>
+  </footer>
+</main>
+
+<script src="libur.js"></script>
+<script src="tenggat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

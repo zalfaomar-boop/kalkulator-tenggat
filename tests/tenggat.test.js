@@ -73,7 +73,8 @@ test("resolusi aturan dari tabel acuan terbaru", () => {
   assert.strictEqual(kp.hari, 14);
   assert.match(kp.labelTanggal, /dibacakan dalam sidang terbuka/);
   assert.match(T.resolusiAturan("pidana", "kasasi", "sema").catatan, /1 Agustus 2026/);
-  const pkp = T.resolusiAturan("pidana", "pk", "suap");
+  const pkp = T.resolusiAturan("pidana", "pk");
+  assert.match(pkp.labelTanggal, /alasan PK timbul/);
   assert.strictEqual(pkp.tipe, "hitung");
   assert.strictEqual(pkp.hari, 180);
   assert.strictEqual(T.resolusiAturan("pailit", "banding").tipe, "tidak_ada");

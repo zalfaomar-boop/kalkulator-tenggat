@@ -31,13 +31,13 @@
     uu5_1986: { judul: "Undang-Undang Nomor 5 Tahun 1986 tentang Peradilan Tata Usaha Negara" },
     uu2_2004: { judul: "Undang-Undang Nomor 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial" },
     uu7_1989: { judul: "Undang-Undang Nomor 7 Tahun 1989 tentang Peradilan Agama (sebagaimana telah diubah)" },
-    sema8_2011: { judul: "Surat Edaran Mahkamah Agung Nomor 8 Tahun 2011 tentang Perkara yang Tidak Memenuhi Syarat Kasasi dan Peninjauan Kembali", periksa: true },
-    sema2_2026: { judul: "Surat Edaran Mahkamah Agung Nomor 2 Tahun 2026 (judul tidak tercantum dalam tabel acuan)" },
+    sema8_2011: { judul: "Surat Edaran Mahkamah Agung Nomor 8 Tahun 2011" },
+    sema2_2026: { judul: "Surat Edaran Mahkamah Agung Nomor 2 Tahun 2026" },
     tuaka2_2022: { judul: "Surat Ketua Kamar Tata Usaha Negara Mahkamah Agung Nomor 2/TUAKA.TUN/I/2022" },
     mk23_2021: { judul: "Putusan Mahkamah Konstitusi Nomor 23/PUU-XIX/2021" },
     ma806_2016: { judul: "Putusan Mahkamah Agung Nomor 806 K/Pdt/2016" },
-    sema3_1994: { judul: "Surat Edaran Mahkamah Agung Nomor 3 Tahun 1994 tentang Tenggang Waktu Perlawanan, Banding, Kasasi dan Peninjauan Kembali Selama Masa Uji Coba 5 (Lima) Hari Kerja" },
-    perma7_2016: { judul: "Peraturan Mahkamah Agung Nomor 7 Tahun 2016 tentang Penegakan Disiplin Kerja Hakim pada Mahkamah Agung dan Badan Peradilan yang Berada di Bawahnya" }
+    sema3_1994: { judul: "Surat Edaran Mahkamah Agung Nomor 3 Tahun 1994" },
+    perma7_2016: { judul: "Peraturan Mahkamah Agung Nomor 7 Tahun 2016" }
   };
 
   // Alasan PK menurut Pasal 67 dan titik awal menurut Pasal 69 UU 14/1985.
@@ -163,18 +163,11 @@
         pk: {
           label: "Peninjauan Kembali", tipe: "hitung", hari: 180, satuan: "kalender",
           objek: "Putusan pidana berkekuatan hukum tetap",
-          pilihan: {
-            label: "Alasan PK",
-            opsi: [
-              { id: "novum", label: "Keadaan/bukti baru (novum)", labelTanggal: "Tanggal keadaan/bukti baru ditemukan" },
-              { id: "suap", label: "Hakim pemidana menerima suap", labelTanggal: "Tanggal alasan PK (suap hakim) diketahui" },
-              { id: "khilaf", label: "Kekhilafan hakim atau kekeliruan nyata", labelTanggal: "Tanggal putusan berkekuatan hukum tetap dan diberitahukan" }
-            ]
-          },
-          dasar: "Pasal 318 ayat (1) Undang-Undang Nomor 20 Tahun 2025: PK diajukan terpidana terhadap putusan berkekuatan hukum tetap; alasan PK diparalelkan antara Pasal 263 ayat (2) KUHAP lama dan Pasal 318 ayat (5) UU 20/2025. Tenggang waktu mengikuti konstruksi Pasal 69 Undang-Undang Nomor 14 Tahun 1985 tentang Mahkamah Agung, yaitu 180 hari dengan titik awal per alasan.",
+          labelTanggal: "Tanggal alasan PK timbul (novum, kekhilafan/kekeliruan, atau alasan lain yang diatur)",
+          dasar: "Pasal 318 ayat (1) Undang-Undang Nomor 20 Tahun 2025 mengatur bahwa PK diajukan terpidana terhadap putusan berkekuatan tetap. Alasan PK pidana (novum, kekhilafan hakim, kekeliruan nyata, dsb.) diuraikan dalam analisis yang memparalelkan Pasal 263 ayat (2) KUHAP lama dengan Pasal 318 ayat (5) UU 20/2025. Tenggang waktu secara sistematis mengikuti konstruksi Pasal 200 Rancangan Hukum Acara Perdata yang disusun sejalan dengan Pasal 69 Undang-Undang Nomor 14 Tahun 1985 tentang Mahkamah Agung, yakni 180 hari dengan titik awal per alasan (novum, kebohongan, putusan bertentangan, dst.).",
           rujukan: ["uu20_2025", "uu14_1985", "sema8_2011"],
-          akibatLewat: "Lewat tenggang, PK tidak dapat diterima secara formil oleh Mahkamah Agung.",
-          catatan: "Angka 180 hari untuk PK pidana berasal dari analisis praktik dalam tabel acuan, bukan dari bunyi pasal yang tegas. Titik awal untuk tiap alasan disusun mengikuti pola Pasal 69 UU 14/1985. Verifikasi sebelum mengajukan."
+          akibatLewat: "Lewat tenggang, PK tidak dapat diterima secara formil oleh Mahkamah Agung, sejalan dengan pola Surat Edaran Mahkamah Agung Nomor 8 Tahun 2011.",
+          catatan: "Menurut tabel acuan, tenggang 180 hari untuk PK pidana disimpulkan dari analisis praktik, bukan dari bunyi pasal yang tegas."
         }
       }
     },

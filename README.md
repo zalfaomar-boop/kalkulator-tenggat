@@ -1,5 +1,7 @@
 # Kalkulator Tenggat Perkara
 
+Acuan aturan: *Tabel tenggat waktu pengajuan upaya hukum* (versi 12 Desember 2026). Mencakup perdata umum, peradilan agama, pidana (UU 20/2025), kepailitan & PKPU, TUN, dan PHI.
+
 Satu halaman web statis (tanpa login, tanpa database) untuk menghitung batas akhir
 banding, kasasi, dan peninjauan kembali (PK), lalu mengunduh pengingat kalender (.ics).
 
@@ -9,7 +11,9 @@ banding, kasasi, dan peninjauan kembali (PK), lalu mengunduh pengingat kalender 
 |---|---|
 | `index.html` | Halaman dan tampilan |
 | `app.js` | Interaksi halaman |
-| `tenggat.js` | Aturan tenggat (dari Tabel Upaya Hukum) dan logika perhitungan |
+| `aturan.js` | Aturan tenggat per jenis perkara dan judul lengkap peraturan (dari tabel acuan terbaru) |
+| `tenggat.js` | Logika perhitungan tanggal dan file kalender |
+| `manifest.webmanifest`, `ikon*.png`, `ikon.svg` | Ikon dan pengaturan agar bisa dipasang di layar utama ponsel |
 | `libur.js` | Daftar hari libur nasional dan cuti bersama (2026 dan 2027 sudah dicocokkan dengan Lampiran SKB 3 Menteri) |
 | `tests/` | Uji otomatis perhitungan (`node --test tests/tenggat.test.js`) |
 

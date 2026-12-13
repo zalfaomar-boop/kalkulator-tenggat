@@ -66,21 +66,49 @@ test("validasi tanggal kosong dan masa depan", () => {
   assert.ok(T.validasiTanggal("2026-12-09", today).tanggal);
 });
 
-test("resolusi aturan dari tabel", () => {
+test("resolusi aturan dari tabel acuan terbaru", () => {
   assert.strictEqual(T.resolusiAturan("perdata", "banding", "hadir").hari, 14);
   assert.strictEqual(T.resolusiAturan("pidana", "banding", "tidak").hari, 7);
+  const kp = T.resolusiAturan("pidana", "kasasi", "dibacakan");
+  assert.strictEqual(kp.hari, 14);
+  assert.match(kp.labelTanggal, /dibacakan dalam sidang terbuka/);
+  assert.match(T.resolusiAturan("pidana", "kasasi", "sema").catatan, /1 Agustus 2026/);
+  const pkp = T.resolusiAturan("pidana", "pk", "suap");
+  assert.strictEqual(pkp.tipe, "hitung");
+  assert.strictEqual(pkp.hari, 180);
+  assert.strictEqual(T.resolusiAturan("pailit", "banding").tipe, "tidak_ada");
   assert.strictEqual(T.resolusiAturan("pailit", "kasasi", "pailit").hari, 8);
   assert.strictEqual(T.resolusiAturan("pailit", "pk", "keliru").hari, 30);
   assert.strictEqual(T.resolusiAturan("pailit", "pk", "novum").hari, 180);
+  const ptb = T.resolusiAturan("ptun", "banding");
+  assert.strictEqual(ptb.tipe, "hitung");
+  assert.strictEqual(ptb.hari, 14);
   const phi = T.resolusiAturan("phi", "kasasi", "hak", "tidak");
   assert.strictEqual(phi.satuan, "kerja");
   assert.strictEqual(phi.labelTanggal, "Tanggal menerima pemberitahuan putusan");
   assert.ok(T.resolusiAturan("phi", "kasasi", "hak").perluPilihan);
   assert.strictEqual(T.resolusiAturan("phi", "kasasi", "kepentingan").tipe, "tidak_ada");
   assert.strictEqual(T.resolusiAturan("phi", "banding").tipe, "tidak_ada");
-  assert.strictEqual(T.resolusiAturan("pidana", "pk", "suap").tipe, "info");
-  assert.strictEqual(T.resolusiAturan("ptun", "banding").tipe, "info");
-  assert.strictEqual(T.resolusiAturan("ptun", "pk", "novum").labelTanggal, "Tanggal novum ditemukan");
+  assert.strictEqual(T.resolusiAturan("agama", "banding").hari, 14);
+  assert.strictEqual(T.resolusiAturan("agama", "kasasi").hari, 14);
+  assert.strictEqual(T.resolusiAturan("agama", "pk", "novum").hari, 180);
+  assert.match(T.resolusiAturan("ptun", "pk", "novum").labelTanggal, /bukti baru ditemukan/);
+});
+
+test("setiap upaya punya rujukan dengan judul lengkap", () => {
+  for (const [rid, r] of Object.entries(T.REZIM)) {
+    for (const uid of Object.keys(r.upaya)) {
+      const dasar = r.upaya[uid];
+      const opsi = dasar.pilihan ? dasar.pilihan.opsi : [null];
+      for (const o of opsi) {
+        let a = T.resolusiAturan(rid, uid, o && o.id);
+        if (a.perluPilihan) a = T.resolusiAturan(rid, uid, o.id, a.perluPilihan.opsi[0].id);
+        assert.ok(a.daftarRujukan.length > 0, rid + "/" + uid);
+        for (const j of a.daftarRujukan) assert.ok(!/^[a-z0-9_]+$/.test(j), "kunci tak dikenal: " + j);
+        if (a.tipe === "hitung") assert.ok(a.hari > 0 && a.labelTanggal, rid + "/" + uid);
+      }
+    }
+  }
 });
 
 test("file ICS valid", () => {

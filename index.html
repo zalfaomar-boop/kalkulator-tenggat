@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tenggat Perkara</title>
+<title>Kalkulator Tenggat Perkara</title>
 <meta name="description" content="Hitung batas akhir banding, kasasi, dan peninjauan kembali untuk perkara perdata, agama, pidana, kepailitan, TUN, dan PHI.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="ikon-180.png">
 <style>
   :root {
-    --bg: #f2f2f7; --card: #ffffff; --ink: #000000; --ink2: #3c3c43; --muted: #8a8a8e;
+    --bg: #f2f2f7; --card: #ffffff; --ink: #000000; --ink2: #3c3c43; --muted: #636366;
     --sep: rgba(60,60,67,.18); --fill: rgba(118,118,128,.12); --tint: #007aff;
     --red: #ff3b30; --red-bg: rgba(255,59,48,.12); --green: #248a3d; --green-bg: rgba(52,199,89,.16);
     --amber: #a05a00; --amber-bg: rgba(255,149,0,.14); --blue-bg: rgba(0,122,255,.1);
@@ -42,13 +42,13 @@
 
   /* Judul besar ala iOS */
   .kepala { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 18px 4px 6px; }
-  .kepala h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+  .kepala h1 { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin: 0; }
   .kepala p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
   .tombol-bulat { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--fill);
     color: var(--tint); font-weight: 700; font-size: 18px; display: grid; place-items: center; }
 
   /* Bagian berkelompok */
-  .judul-bagian { margin: 26px 16px 8px; font-size: 13px; color: var(--muted); font-weight: 400; }
+  .judul-bagian { margin: 26px 16px 8px; font-size: 13px; color: var(--ink2); font-weight: 600; }
   .grup { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
   .catatan-bagian { margin: 8px 16px 0; font-size: 13px; color: var(--muted); }
 
@@ -59,8 +59,8 @@
   .petak button[aria-pressed="true"] { border-color: var(--tint); background: var(--blue-bg); }
   .ikon-app { width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; color: #fff; }
   .ikon-app svg { width: 26px; height: 26px; }
-  .petak .nama { font-size: 14px; font-weight: 600; line-height: 1.2; }
-  .petak .ket { font-size: 11px; color: var(--muted); line-height: 1.2; }
+  .petak .nama { font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .petak .ket { font-size: 12px; font-weight: 500; color: var(--ink2); line-height: 1.25; }
   @media (max-width: 360px) { .petak { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
   /* Kontrol bersegmen */
@@ -149,7 +149,7 @@
 <main>
   <header class="kepala">
     <div>
-      <h1>Tenggat Perkara</h1>
+      <h1>Kalkulator Tenggat Perkara</h1>
       <p>Batas akhir banding, kasasi, dan PK</p>
     </div>
     <button class="tombol-bulat" id="bukaPanduan" type="button" aria-label="Buka panduan penggunaan">?</button>
@@ -204,7 +204,7 @@
   <div class="lembar">
     <div class="gagang"></div>
     <img class="ikon-besar" src="ikon.svg" alt="">
-    <h2 id="judulPanduan">Selamat datang di Tenggat Perkara</h2>
+    <h2 id="judulPanduan">Selamat datang di Kalkulator Tenggat Perkara</h2>
     <div class="fitur">
       <div class="ikon-app" style="background:#007aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></div>
       <div><strong>1. Pilih perkara dan upaya hukum</strong><span>Perdata, agama, pidana, niaga, TUN, atau PHI; lalu banding, kasasi, atau PK. Jawab pertanyaan lanjutan bila muncul.</span></div>

@@ -191,7 +191,7 @@
       "",
       "Dasar: " + a.dasar,
       "",
-      "Dihitung dengan Tenggat Perkara. Alat bantu hitung, bukan nasihat hukum; verifikasi sebelum mengajukan."
+      "Dihitung dengan Kalkulator Tenggat Perkara. Alat bantu hitung, bukan nasihat hukum; verifikasi sebelum mengajukan."
     ].filter(function (x) { return x !== null; }).join("\n");
     var blob = new Blob([T.buatICS({ batas: r.batas, judul: judul, deskripsi: desk })], { type: "text/calendar;charset=utf-8" });
     var url = URL.createObjectURL(blob);
